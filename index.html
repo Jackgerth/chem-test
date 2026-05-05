@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Chemistry Auto Test</title>
+  <style>
+    body { font-family: Arial; padding: 20px; background: #111; color: #eee; }
+    input { width: 100%; margin: 5px 0 15px; padding: 8px; }
+    h2 { border-bottom: 1px solid #444; }
+    button { padding: 10px; font-size: 16px; margin-top: 20px; }
+    .correct { color: lightgreen; }
+    .wrong { color: red; }
+  </style>
+</head>
+<body>
+
+<h1>Grade 11 Chemistry Auto Test</h1>
+
+<h2>Multiple Choice</h2>
+
+<div id="mc">
+  <p>1:</p><input>
+  <p>2:</p><input>
+  <p>3:</p><input>
+  <p>4:</p><input>
+  <p>5:</p><input>
+  <p>6:</p><input>
+  <p>7:</p><input>
+  <p>8:</p><input>
+  <p>9:</p><input>
+  <p>10:</p><input>
+</div>
+
+<h2>Short Answer</h2>
+
+<p>1a:</p><input id="q11">
+<p>1b:</p><input id="q12">
+
+<p>2a:</p><input id="q13">
+<p>2b:</p><input id="q14">
+<p>2c:</p><input id="q15">
+
+<p>3:</p><input id="q16">
+<p>4:</p><input id="q17">
+<p>5:</p><input id="q18">
+<p>6:</p><input id="q19">
+<p>7:</p><input id="q20">
+<p>8:</p><input id="q21">
+
+<button onclick="gradeTest()">Submit & Grade</button>
+
+<h2 id="result"></h2>
+
+<script>
+function approxEqual(a, b, tol = 0.05) {
+  return Math.abs(a - b) <= tol;
+}
+
+function gradeTest() {
+  let score = 0;
+
+  const mcAnswers = ["B","B","B","B","B","B","B","B","B","A"];
+  const mcInputs = document.querySelectorAll("#mc input");
+
+  mcInputs.forEach((input, i) => {
+    if (input.value.toUpperCase() === mcAnswers[i]) {
+      score++;
+      input.className = "correct";
+    } else {
+      input.className = "wrong";
+    }
+  });
+
+  // Short answers
+  const answers = [
+    9.88,     // 1a
+    4,        // 1b
+    1.00,     // 2a
+    66.0,     // 2b
+    1.51e23,  // 2c
+    89,       // 3
+    "CO",     // 4
+    3,        // 5 (approx ratio)
+    3.0,      // 6
+    "H2",     // 7 limiting
+    80        // 8 percent yield
+  ];
+
+  const inputs = [
+    "q11","q12","q13","q14","q15",
+    "q16","q17","q18","q19","q20","q21"
+  ];
+
+  inputs.forEach((id, i) => {
+    let val = document.getElementById(id).value;
+
+    if (!isNaN(val)) val = Number(val);
+
+    if (typeof answers[i] === "number") {
+      if (approxEqual(val, answers[i])) {
+        score++;
+        document.getElementById(id).className = "correct";
+      } else {
+        document.getElementById(id).className = "wrong";
+      }
+    } else {
+      if (val.toUpperCase() === answers[i]) {
+        score++;
+        document.getElementById(id).className = "correct";
+      } else {
+        document.getElementById(id).className = "wrong";
+      }
+    }
+  });
+
+  document.getElementById("result").innerText =
+    "Your Score: " + score + " / 21";
+}
+</script>
+
+</body>
+</html>
